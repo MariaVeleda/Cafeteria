@@ -1,0 +1,2 @@
+class NumeroTelefoneInvalidoError(Exception):
+    pass

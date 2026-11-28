@@ -1,14 +1,10 @@
-class Clientes:
-    def __init__ (self,nome,telefone):
-        self.nome= nome
-        self.telefone = telefone
+from pessoa import Pessoa
+class Clientes(Pessoa):
+    def __init__(self, nome, cpf, telefone, email, historico_encomenda, data_cadastro):
+        super.__init__(nome, cpf, telefone, email)
+        self.historico_encomenda = historico_encomenda
+        self.data_cadastro = data_cadastro
 
-def cadastrar_cliente(self, cliente):
-    if len(cliente) == 0:
-        print("Nome inválido")
-        raise ValueError (f"O nome {cliente} é inválido")
-    else:
-        self.nome = cliente
-        print("Cliente cadastrado com sucesso!")
 
+    
 """Herda de Pessoa e guarda os dados dos clientes."""

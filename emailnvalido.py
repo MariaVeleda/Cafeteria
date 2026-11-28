@@ -1,0 +1,3 @@
+class EmailJaCadastrado(Exception):
+    pass
+        
