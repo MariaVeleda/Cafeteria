@@ -1,0 +1,1 @@
+"""Define características comuns das pessoas."""
