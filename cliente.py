@@ -1,8 +1,8 @@
 """Define características comuns das pessoas."""
-from abc import ABC
+from abc import ABC, abstractmethod
 from numeroinvalido import NumeroTelefoneInvalidoError
 from emailnvalido import EmailJaCadastrado
-class Pessoa(ABC):
+class Cliente(ABC):
     def __init__(self, nome, cpf, telefone, email):
         self.__nome = nome
         self.__cpf = cpf
@@ -32,6 +32,7 @@ class Pessoa(ABC):
         if novo_email == self.__email:
             raise EmailJaCadastrado("Esse endereço de e-mail já está cadastrado.")
         self.__email = novo_email
+    @abstractmethod
     def definir_dados(self):
         pass
     

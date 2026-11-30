@@ -1,1 +1,0 @@
-"""Relaciona um produto à quantidade e ao subtotal."""

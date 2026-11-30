@@ -1,4 +1,4 @@
-from produtos import Produtos
+from pedido import Produtos
 class Encomendas(Produtos):
     def __init__(self, nome, data):
         super().__init__(nome)
