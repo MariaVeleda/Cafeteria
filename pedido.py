@@ -10,7 +10,7 @@ class Pedido(ABC):
     def codigo_pedido(self):
         return self.__codigo_pedido 
     @abstractmethod
-    def cadastrar_pedido(self):
+    def calcular_valor(self):
         pass
 
 """Define os atributos e o cálculo de preço dos produtos."""

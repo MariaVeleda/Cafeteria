@@ -1,0 +1,2 @@
+class QuantidadeInvalida(Exception):
+    pass

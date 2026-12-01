@@ -27,4 +27,5 @@ class Entrega(Cliente):
         if novo_km<=0:
             raise KmError("A quilometragem não pode ser negativa")
         self.__km = novo_km
-#    def definir_dados(self):
+    def definir_dados(self):
+        print(f"Endereço incluído no cadastro: {self.__endereco}.")
