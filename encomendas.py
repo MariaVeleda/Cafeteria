@@ -8,3 +8,6 @@ class Encomendas(Pedido):
         return self.__data    
     def definir_dados(self):
         print(f"Endereço incluído no cadastro: {self.__data}.")
+
+    def calcular_valor(self):
+        pass

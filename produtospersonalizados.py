@@ -20,7 +20,9 @@ class PedidoPersonalizado(Pedido):
     def desconto(self):
         if self.__preco_personalizado > 150:
             desconto = 0.2 * 150        
-            return self.__preco_personalizado - desconto 
+            return desconto
+        else:
+            return 0
     def calcular_valor(self):
-        return (f"O valor final é: {(self.__quantidade * self.__preco_personalziado) - self.desconto()}")
+        return self.__quantidade * self.__preco_personalizado - self.desconto
     

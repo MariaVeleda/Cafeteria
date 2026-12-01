@@ -20,7 +20,7 @@ class KitEvento(Pedido):
     def desconto(self):
         if self.__preco_kit > 2000:
             desconto = 0.05 * 2000        
-            return self.__preco_kit - desconto 
+            return desconto
     def calcular_valor(self):
-        return (f"O valor final é: {(self.__quantidade * self.__preco_kit) - self.desconto()}")
+        return (self.__quantidade * self.__preco_kit) - self.desconto
     
