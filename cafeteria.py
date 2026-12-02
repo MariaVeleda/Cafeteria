@@ -60,9 +60,11 @@ while opcao !=6:
 
                     escolha_cliente = int(input("Escolha o cliente: "))
                     cliente_escolhido = clientes[escolha_cliente - 1]
-
+                    preco_pronto = float(input("Qual o preço do produto: "))
+                    quantidade = int(input("Quantidade: "))
                     codigo_pedido = len(pedidos) + 1
-
+                    novo_produto_padrao = PedidoPronto(codigo_pedido, cliente_escolhido, preco_pronto, quantidade)
+                    novo_produto_padrao.calcular_valor()
                     print("Produto adicionado")
 
 
@@ -85,7 +87,7 @@ while opcao !=6:
                     quantidade = int(input("Quantidade: "))
                     codigo_pedido = len(pedidos) + 1
 
-                    novo_pedido = PedidoPersonalizado(codigo_pedido, cliente_escolhido,preco_personalizado, quantidade)
+                    novo_pedido = PedidoPersonalizado(codigo_pedido, cliente_escolhido, preco_personalizado, quantidade)
 
                     pedidos.append(novo_pedido)
                     novo_pedido.calcular_valor()
@@ -112,11 +114,10 @@ while opcao !=6:
 
                     codigo_pedido = len(pedidos) + 1
 
-                    novo_kit = KitEvento(codigo_pedido, cliente_escolhido, preco_kit,quantidade)
+                    novo_kit = KitEvento(codigo_pedido, cliente_escolhido, preco_kit, quantidade)
 
                     pedidos.append(novo_kit)
-                    valor = novo_kit.calcular_valor()
-                    print(f"Valor final: R$ {valor:.2f}")
+                    print(f"O valor total é: {novo_kit.calcular_valor()}")
                     print("Kit festa cadastrado com sucesso!")
             elif tipo_pedido == 4:
                 print("Voltando ao menu principal...")
@@ -158,36 +159,49 @@ while opcao !=6:
         distancia = float(input("Distância da entrega em km: "))
 
         entrega = Entrega(cliente_escolhido, distancia)
-
+        entregas.append(entrega)
         print(f"O valor total do frete é: R$ {entrega.calcular_frete()}")
 
     elif opcao == 5:
         if len(clientes) == 0:
             print("Cadastre um cliente primeiro!")
+
+        elif len(pedidos) == 0:
+            print("Cadastre um pedido primeiro!")
+
         else:
-            for i in range(len(clientes)):
-                print(f"{i + 1} - {clientes[i].nome}")
+            print("Clientes cadastrados:")
 
-            escolha = int(input("Escolha o cliente: "))
-            cliente_escolhido = clientes[escolha - 1]
+            for i, cliente in enumerate(clientes):
+                print(f"{i + 1} - {cliente.nome}")
 
-            valor_total_pedidos = 0
+            escolha_cliente = int(input("Escolha o cliente: "))
 
-            for pedido in pedidos:
-                if pedido.cliente == cliente_escolhido:
-                    valor_total_pedidos += pedido.calcular_valor()
+            cliente_escolhido = clientes[escolha_cliente - 1]
 
-            entrega = Entrega(cliente_escolhido, distancia)
+            print("Pedidos cadastrados:")
+
+            for i, pedido in enumerate(pedidos):
+               print(f"{i + 1} - {pedido.cliente.nome}")
+
+            escolha_pedido = int(input("Escolha o pedido: "))
+            pedido_escolhido = pedidos[escolha_pedido - 1]
+            for entrega in entregas:
+                if entrega.pedido == pedido_escolhido:
+                    preco_total = pedido_escolhido.calcular_valor()
+                    frete = entrega.calcular_frete()
+
+            km = float(input("Digite a distância em km: "))
+
+            entrega = Entrega(pedido_escolhido, km)
+
+            preco_total = pedido_escolhido.calcular_valor()
             frete = entrega.calcular_frete()
 
-            total = valor_total_pedidos + frete
-
-            print("\n--- VALOR TOTAL ---")
-            print(f"Cliente: {cliente_escolhido.nome}")
-            print(f"Pedidos: R$ {valor_total_pedidos:.2f}")
-            print(f"Frete: R$ {frete:.2f}")
-            print(f"Total com frete: R$ {total:.2f}")   
-
+            print(f"Valor do pedido: R$ {preco_total}")
+            print(f"Valor do frete: R$ {frete}")
+            print(f"Valor final: R$ {preco_total + frete}")
+            print("Kit festa cadastrado com sucesso!")
     elif opcao == 6:
         print("Obrigada, volte sempre! \u2665")
 
